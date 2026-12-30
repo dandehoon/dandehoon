@@ -7,6 +7,7 @@ const WEEKS = 52;
 const STEP = 14;
 const LEFT = 40;
 const TOP = 20;
+const LEGEND = ["0", "1-2", "3-4", "5", "6-7"]; // days a week behind each colour, matches levelOf
 const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const THEMES = {
   light: { text: "#59636e", levels: ["#eff2f5", "#aceebb", "#4ac26b", "#2da44e", "#116329"] },
@@ -45,9 +46,16 @@ function draw(rows, today, { text, levels }) {
     for (const d of dates) perWeek[weekOf(d)] += 1;
     out.push(label(0, y + 10, year));
     perWeek.forEach((n, w) => out.push(`<rect x="${LEFT + w * STEP}" y="${y}" width="11" height="11" rx="2" fill="${levels[levelOf(n)]}"/>`));
-    out.push(label(LEFT + WEEKS * STEP + 6, y + 10, `${dates.size} days`));
+    out.push(label(LEFT + WEEKS * STEP + 6, y + 10, `${dates.size} day${dates.size === 1 ? "" : "s"}`));
   });
-  const [w, h] = [LEFT + WEEKS * STEP + 62, TOP + rows.length * STEP];
+  const legendY = TOP + rows.length * STEP + 12;
+  const legendX = LEFT + WEEKS * STEP - LEGEND.length * 46;
+  out.push(`<text x="${legendX - 8}" y="${legendY + 10}" text-anchor="end">Active days in a week:</text>`);
+  LEGEND.forEach((days, i) => {
+    const x = legendX + i * 46;
+    out.push(`<rect x="${x}" y="${legendY}" width="11" height="11" rx="2" fill="${levels[i]}"/>`, label(x + 15, legendY + 10, days));
+  });
+  const [w, h] = [LEFT + WEEKS * STEP + 62, legendY + 16];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img">
 <title>Active days per week, ${rows.at(-1).year} to ${rows[0].year}</title>
 <style>text { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: ${text}; }</style>

@@ -22,9 +22,9 @@ I've had fixes merged into [Backstage](https://github.com/backstage/backstage/pu
 
 I'm a senior backend engineer at [Chợ Tốt](https://www.chotot.com), Vietnam's leading classifieds marketplace. I'm the architect of [Moshee](https://moshee.ai), Carousell's AI sales agent. I also started our [Backstage](https://backstage.io) developer portal, where engineers deploy their services, and I work on CI/CD, chat, customer engagement and shared Go libraries.
 
-## Activity
+## Last five years
 
-Days I've been active each week, here and on my [work account](https://github.com/nguyentranbao-ct):
+Each square is one week, coloured by how many days I was active, here and on my [work account](https://github.com/nguyentranbao-ct):
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dandehoon/dandehoon/output/activity-dark.svg">
